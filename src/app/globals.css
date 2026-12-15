@@ -1,0 +1,320 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+:root {
+  /* Light Mode (Modern Corporate Blue) */
+  --color-ink: #102d50;
+  --color-ink-muted: #52677d;
+  --color-dark-band: #102d50;
+  --color-dark-band-deep: #0b203a;
+  --color-secondary: #1769c2;
+  --color-secondary-hover: #12549c;
+  --color-link-accent: #1769c2;
+  --color-accent: #20b8d5;
+  --color-surface: #eaf3fa;
+  --color-background: #ffffff;
+  --color-card: #ffffff;
+  --color-border: #c9dcef;
+  --color-border-dark: #21456e;
+  --color-on-dark-muted: #c8daec;
+
+  /* Adaptive Hero Tokens */
+  --color-hero-bg: #ffffff;
+  --color-hero-panel: #eaf3fa;
+  --color-hero-ink: #102d50;
+  --color-hero-muted: #52677d;
+  --color-hero-eyebrow: #1769c2;
+  --color-hero-border: #c9dcef;
+
+  /* Social Media Page Adaptive Tokens (Instagram-inspired) */
+  --color-smm-bg: #ffffff;
+  --color-smm-surface: #fff7fa;
+  --color-smm-card: #ffffff;
+  --color-smm-ink: #1c1224;
+  --color-smm-muted: #4e3b5a;
+  --color-smm-border: #f3d0df;
+}
+
+html.dark {
+  /* Dark Mode — Pure Black Website Background + High-Contrast Corporate Blue */
+  --color-ink: #ffffff;
+  --color-ink-muted: #b9c9da;
+  --color-dark-band: #000000;
+  --color-dark-band-deep: #0b111b;
+  --color-secondary: #1769c2;
+  --color-secondary-hover: #1f7ce0;
+  --color-link-accent: #58aeff;
+  --color-accent: #20b8d5;
+  --color-surface: #070b11;
+  --color-background: #000000;
+  --color-card: #0c121d;
+  --color-border: #1e2d40;
+  --color-border-dark: #1e2d40;
+  --color-on-dark-muted: #c2d3e6;
+
+  /* Hero in Dark Mode matches black logo background */
+  --color-hero-bg: #000000;
+  --color-hero-panel: #0b111b;
+  --color-hero-ink: #ffffff;
+  --color-hero-muted: #c2d3e6;
+  --color-hero-eyebrow: #20b8d5;
+  --color-hero-border: #1e2d40;
+
+  /* Social Media Page in Dark Mode (Black Base + Instagram Accents) */
+  --color-smm-bg: #000000;
+  --color-smm-surface: #09050e;
+  --color-smm-card: #120b19;
+  --color-smm-ink: #ffffff;
+  --color-smm-muted: #d6c5df;
+  --color-smm-border: #331d3f;
+}
+
+@theme inline {
+  --font-sans: var(--font-ibm-plex-serif);
+  --font-display: var(--font-ibm-plex-serif);
+
+  --color-brand-navy: var(--color-ink);
+  --color-brand-band: var(--color-dark-band);
+  --color-brand-navy-deep: var(--color-dark-band-deep);
+  --color-brand-blue: var(--color-secondary);
+  --color-brand-blue-hover: var(--color-secondary-hover);
+  --color-brand-ink-blue: var(--color-link-accent);
+  --color-brand-cyan: var(--color-accent);
+  --color-brand-ice: var(--color-surface);
+  --color-brand-white: var(--color-background);
+  --color-brand-card: var(--color-card);
+  --color-brand-slate: var(--color-ink-muted);
+  --color-brand-border: var(--color-border);
+  --color-brand-border-dark: var(--color-border-dark);
+  --color-brand-on-dark: var(--color-on-dark-muted);
+
+  --color-hero-bg: var(--color-hero-bg);
+  --color-hero-panel: var(--color-hero-panel);
+  --color-hero-ink: var(--color-hero-ink);
+  --color-hero-muted: var(--color-hero-muted);
+  --color-hero-eyebrow: var(--color-hero-eyebrow);
+  --color-hero-border: var(--color-hero-border);
+
+  --color-smm-bg: var(--color-smm-bg);
+  --color-smm-surface: var(--color-smm-surface);
+  --color-smm-card: var(--color-smm-card);
+  --color-smm-ink: var(--color-smm-ink);
+  --color-smm-muted: var(--color-smm-muted);
+  --color-smm-border: var(--color-smm-border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html.lenis,
+html.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-ink);
+  font-family: var(--font-ibm-plex-serif), Georgia, serif;
+  line-height: 1.65;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+h1,
+h2,
+h3,
+.font-editorial {
+  font-family: var(--font-ibm-plex-serif), Georgia, serif;
+}
+
+select option {
+  background-color: var(--color-card);
+  color: var(--color-ink);
+}
+
+.font-zen-dots {
+  font-family: var(--font-zen-dots), var(--font-ibm-plex-serif), sans-serif;
+}
+
+.font-cinematic-display {
+  font-family: var(--font-cormorant), var(--font-ibm-plex-serif), Georgia, serif;
+}
+
+/* Ensure small blue accent links & eyebrows meet WCAG AA contrast on dark mode */
+html.dark .text-brand-blue,
+html.dark .hover\:text-brand-blue:hover,
+html.dark .group:hover .group-hover\:text-brand-blue {
+  color: var(--color-link-accent);
+}
+
+@layer components {
+  .dw-btn-primary,
+  .dw-btn-secondary,
+  .dw-btn-outline-dark,
+  .dw-btn-smm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .dw-btn-primary,
+  .dw-btn-secondary,
+  .dw-btn-outline-dark {
+    border-radius: 0.375rem;
+  }
+
+  .dw-btn-primary {
+    background-color: var(--color-secondary);
+    color: #ffffff;
+    border: 1px solid transparent;
+  }
+
+  .dw-btn-secondary {
+    background-color: var(--color-card);
+    color: var(--color-ink);
+    border: 1px solid var(--color-border);
+  }
+
+  .dw-btn-outline-dark {
+    background-color: rgba(0, 0, 0, 0.45);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+  }
+
+  .dw-btn-arrow {
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (hover: hover) {
+    .dw-btn-primary:hover:not(:disabled) {
+      background-color: var(--color-secondary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px -6px rgba(23, 105, 194, 0.45);
+    }
+
+    .dw-btn-secondary:hover:not(:disabled) {
+      background-color: var(--color-surface);
+      border-color: var(--color-secondary);
+      transform: translateY(-2px);
+    }
+
+    .dw-btn-outline-dark:hover:not(:disabled) {
+      background-color: rgba(11, 32, 58, 0.85);
+      border-color: var(--color-accent);
+      transform: translateY(-2px);
+    }
+
+    .dw-btn-smm:hover:not(:disabled) {
+      transform: translateY(-2px);
+      opacity: 0.96;
+    }
+
+    .dw-btn-primary:hover:not(:disabled) .dw-btn-arrow,
+    .dw-btn-secondary:hover:not(:disabled) .dw-btn-arrow,
+    .dw-btn-outline-dark:hover:not(:disabled) .dw-btn-arrow,
+    .dw-btn-smm:hover:not(:disabled) .dw-btn-arrow {
+      transform: translateX(4px);
+    }
+  }
+
+  .dw-btn-primary:active:not(:disabled),
+  .dw-btn-secondary:active:not(:disabled),
+  .dw-btn-outline-dark:active:not(:disabled),
+  .dw-btn-smm:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  .dw-btn-primary:focus-visible,
+  .dw-btn-secondary:focus-visible,
+  .dw-btn-outline-dark:focus-visible,
+  .dw-btn-smm:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  .dw-btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+@keyframes dw-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.dw-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: dw-marquee-scroll 34s linear infinite;
+  will-change: transform;
+}
+
+.dw-marquee-wrap:hover .dw-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes dw-split-rise {
+  0% {
+    transform: translate3d(0, 105%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.dw-reduced-motion) .dw-split-token {
+    animation: dw-split-rise var(--split-dur, 360ms)
+      cubic-bezier(0.22, 1, 0.36, 1) var(--split-delay, 0ms) both;
+    will-change: transform;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .dw-marquee-track {
+    animation: none !important;
+  }
+}
+
+html.dw-reduced-motion {
+  scroll-behavior: auto !important;
+}
+
+html.dw-reduced-motion *,
+html.dw-reduced-motion *::before,
+html.dw-reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+html.dw-reduced-motion .dw-marquee-track {
+  animation: none !important;
+}
