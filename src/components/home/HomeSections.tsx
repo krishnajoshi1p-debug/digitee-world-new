@@ -342,11 +342,23 @@ export function HomeSections() {
       </section>
 
       {/* 5. AI & AUTOMATION PREVIEW */}
-      <section className="bg-brand-band text-white border-b border-brand-border-dark py-16 lg:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
+      <section className="relative overflow-hidden bg-[#081526] text-white border-b border-brand-border-dark py-16 lg:py-24">
+        <Image
+          src="/images/ai-automation-workflow.jpg"
+          alt="DIGITEE WORLD workstation showing customer enquiry inbox, CRM lead pipeline, and automated follow-up schedule"
+          fill
+          sizes="100vw"
+          className="object-cover object-center opacity-75"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-[#081526]/72 via-[#081526]/45 to-[#081526]/78"
+        />
+
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl space-y-3">
-              <p className="text-sm font-medium text-brand-cyan">
+              <p className="text-sm font-medium text-brand-cyan drop-shadow-[0_1px_4px_rgba(0,0,0,0.75)]">
                 AI &amp; Automation Architecture
               </p>
               <SplitTextHeading
@@ -354,9 +366,9 @@ export function HomeSections() {
                 splitBy="words"
                 trigger="inView"
                 text="Turn inbound enquiries into a structured follow-up pipeline."
-                className="font-editorial text-3xl sm:text-4xl font-medium text-white"
+                className="font-editorial text-3xl sm:text-4xl font-medium text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.7)]"
               />
-              <p className="text-sm sm:text-base text-brand-on-dark leading-relaxed">
+              <p className="text-sm sm:text-base text-white/90 leading-relaxed drop-shadow-[0_1px_6px_rgba(0,0,0,0.75)]">
                 This proposed workflow shows how DIGITEE WORLD designs enquiry
                 automation for clients—connecting initial customer questions with
                 CRM logging and timely follow-up.
@@ -375,7 +387,7 @@ export function HomeSections() {
             {AI_PIPELINE.map((item, idx) => (
               <div
                 key={item.stage}
-                className="rounded-md border border-brand-border-dark bg-brand-navy-deep p-5 space-y-2"
+                className="rounded-md border border-white/15 bg-[#081526]/82 p-5 space-y-2 transition-colors hover:border-brand-cyan/60"
               >
                 <div className="text-xs font-medium text-brand-cyan">
                   Stage 0{idx + 1}
@@ -383,7 +395,7 @@ export function HomeSections() {
                 <h3 className="font-sans text-sm font-semibold text-white">
                   {item.stage}
                 </h3>
-                <p className="text-xs text-brand-on-dark leading-relaxed">
+                <p className="text-xs text-white/85 leading-relaxed">
                   {item.detail}
                 </p>
               </div>
@@ -490,16 +502,27 @@ export function HomeSections() {
       <ProcessHoverReveal />
 
       {/* 9. FINAL CTA */}
-      <section className="bg-brand-band text-white py-16 lg:py-24">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center space-y-6">
+      <section className="relative overflow-hidden bg-[#081526] text-white py-20 lg:py-28">
+        <Image
+          src="/images/cta-growth-studio.jpg"
+          alt="DIGITEE WORLD evening strategy studio desk with analytics laptop and planning notebook"
+          fill
+          sizes="100vw"
+          className="object-cover object-center opacity-85"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(8,21,38,0.68)_0%,rgba(8,21,38,0.34)_62%,rgba(8,21,38,0.62)_100%)]"
+        />
+        <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center space-y-6">
           <SplitTextHeading
             as="h2"
             splitBy="words"
             trigger="inView"
             text="Ready to Take Your Business to the Next Level?"
-            className="font-editorial text-3xl sm:text-5xl font-medium leading-tight"
+            className="font-editorial text-3xl sm:text-5xl font-medium leading-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]"
           />
-          <p className="text-base text-brand-on-dark max-w-2xl mx-auto leading-relaxed">
+          <p className="text-base text-white/90 max-w-2xl mx-auto leading-relaxed drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)]">
             Speak with our Kota team about your website, Google Business Profile,
             social media, paid advertising, branding, or AI enquiry workflow.
           </p>
